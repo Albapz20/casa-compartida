@@ -1,0 +1,13 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import { applyTheme, getTheme } from "./theme";
+import "./styles.css";
+
+applyTheme(getTheme());
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+
+createRoot(document.getElementById("root")).render(<App />);
