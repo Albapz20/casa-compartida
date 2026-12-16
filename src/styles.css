@@ -521,3 +521,81 @@ button.danger-btn { background: var(--danger); color: #fff; border: none; font-w
 .thumb { border-radius: 12px; object-fit: cover; flex-shrink: 0; background: var(--bg); border: 1px solid var(--line); }
 .thumb.ph { display: grid; place-items: center; font-size: 1.4rem; }
 .wish-preview { display: flex; align-items: center; gap: 0.7rem; }
+
+/* =========================================================
+   Adaptación a móvil
+   ========================================================= */
+html, body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+input[type="date"], input[type="month"], input[type="time"] { min-width: 0; max-width: 100%; }
+.tbl { display: block; overflow-x: auto; }
+
+/* Mayúscula solo en la primera letra ("Diciembre de 2026", no "Diciembre De 2026") */
+.month-title { text-transform: none; }
+.month-title strong::first-letter { text-transform: uppercase; }
+.section-title[style*="capitalize"] { text-transform: none !important; }
+.section-title[style*="capitalize"]::first-letter { text-transform: uppercase; }
+
+@media (max-width: 700px) {
+  /* 16px evita que el iPhone haga zoom al tocar un campo */
+  input, select, textarea { font-size: 16px; }
+
+  .app { padding: 0.6rem 0.6rem 6.5rem; }
+  main { padding: 0.9rem; border-radius: 16px; }
+  .card { padding: 1.1rem; }
+
+  /* ---------- Cabecera compacta ---------- */
+  header { padding: 0.9rem 1rem; border-radius: 18px; gap: 0.7rem; }
+  header h1 { font-size: 1.15rem; }
+  .fam-title { gap: 0.6rem; }
+  .header-actions { width: 100%; gap: 0.4rem; }
+  .switcher { flex: 1 1 100%; max-width: none; }
+
+  /* ---------- Barra de pestañas fija abajo ---------- */
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line);
+    padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
+  }
+  nav button { min-width: 0; padding: 0.4rem 0.1rem; font-size: 0.62rem; }
+  nav .ni { font-size: 1.2rem; }
+  nav .nl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  /* Con el teclado abierto, la barra se esconde para no tapar el formulario */
+  body:has(input:focus, textarea:focus, select:focus) nav { display: none; }
+
+  /* ---------- Listas: texto arriba, controles debajo ---------- */
+  .list li { flex-wrap: wrap; gap: 0.35rem 0.6rem; padding: 0.7rem 0.3rem; }
+  .list li > .grow { flex: 1 1 calc(100% - 70px); min-width: 0; overflow-wrap: anywhere; }
+  .list li > .grow + * { margin-left: auto; }
+  .list li select { flex: 1 1 120px; min-width: 0; max-width: 100%; }
+  .list li.editing > .grow { flex-basis: 100%; }
+  button.icon { padding: 0.4rem 0.5rem; font-size: 1.05rem; opacity: 0.8; }
+
+  /* Eventos del calendario */
+  .ev-main { flex-wrap: wrap; gap: 0.35rem 0.6rem; }
+  .ev-main > .grow { flex: 1 1 calc(100% - 60px); min-width: 0; overflow-wrap: anywhere; }
+  .ev-main > .grow + * { margin-left: auto; }
+
+  /* ---------- Formularios ---------- */
+  .row { flex-wrap: wrap; }
+  .xrow > label.check { flex: 1 1 100%; }
+  label.check input[type="date"],
+  label.check input[type="month"] { flex: 1; min-width: 0; }
+  .block-head { flex-wrap: wrap; }
+  .qty span { min-width: 48px; }
+
+  /* ---------- Calendario: 7 columnas que caben siempre ---------- */
+  .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .cal-day { min-width: 0; min-height: 0; height: 46px; aspect-ratio: auto; padding: 3px; font-size: 0.95rem; }
+
+  /* ---------- Balance, gráficos y otros ---------- */
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .stat { padding: 0.6rem 0.7rem; }
+  .stat b { font-size: 1rem; }
+  .chart-box { gap: 1rem; padding: 0.8rem; }
+  .themes { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .icon-grid button { width: 40px; height: 40px; }
+}
